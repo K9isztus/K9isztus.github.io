@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+
+# Old self-hosted deploy files (contain server addresses / credentials)
+deploy.sh
+deploy-instabox.sh
+server/
