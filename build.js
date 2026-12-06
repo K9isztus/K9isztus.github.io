@@ -16,6 +16,17 @@ const nav = [
   { href: '/about/', zh: '关于', en: 'About' },
 ];
 
+// Images/GIFs: lazy-load, and use the alt text as a visible caption.
+marked.use({
+  renderer: {
+    image({ href, title, text }) {
+      const t = title ? ` title="${escapeHtml(title)}"` : '';
+      const img = `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"${t} loading="lazy" decoding="async">`;
+      return text ? `<figure>${img}<figcaption>${escapeHtml(text)}</figcaption></figure>` : img;
+    },
+  },
+});
+
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, 'dist');
 const cssVersion = Date.now().toString(36);

@@ -140,3 +140,9 @@ body, .site-header, .site-footer, .search-panel, code, pre { transition: backgro
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* images & GIFs in articles */
+.content img { display: block; max-width: 100%; height: auto; margin: 1.25rem auto; border-radius: 8px; }
+.content figure { margin: 1.5rem 0; text-align: center; }
+.content figure img { margin: 0 auto; }
+.content figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
