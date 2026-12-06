@@ -59,8 +59,22 @@ const clientScript = `
   apply();
   document.getElementById('theme-toggle').onclick = function () {
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
+    function set() {
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    }
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { set(); return; }
+    // circular reveal expanding from the button
+    var r = this.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var t = document.startViewTransition(set);
+    t.ready.then(function () {
+      root.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 550, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
   };
   document.getElementById('lang-toggle').onclick = function () {
     var next = root.dataset.lang === 'en' ? 'zh' : 'en';

@@ -133,3 +133,10 @@ pre code { padding: 0; background: none; }
 .search-results a { display: block; padding: 0.5rem 0.75rem; border-radius: 6px; color: var(--fg); }
 .search-results a:hover { background: var(--hover); text-decoration: none; }
 .search-results span { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+
+/* theme switch animation (View Transitions API; falls back to a plain fade) */
+body, .site-header, .site-footer, .search-panel, code, pre { transition: background-color .3s, color .3s, border-color .3s; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
