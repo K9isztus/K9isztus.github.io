@@ -21,7 +21,7 @@
 * { box-sizing: border-box; }
 
 body {
-  max-width: 720px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 1.25rem 1.25rem 2rem;
   font: 17px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
@@ -64,15 +64,16 @@ html[data-lang="en"] .zh { display: none; }
   min-width: 2rem;
   justify-content: center;
   padding: 0 0.4rem;
-  background: none;
+  background: transparent;
   border: 0;
   border-radius: 6px;
-  color: var(--muted);
+  color: var(--fg);
+  opacity: 0.75;
   font: inherit;
   font-size: 0.8rem;
   cursor: pointer;
 }
-.tools button:hover { color: var(--fg); background: var(--hover); }
+.tools button:hover { opacity: 1; background: var(--hover); }
 .tools svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* show moon in light mode, sun in dark mode */

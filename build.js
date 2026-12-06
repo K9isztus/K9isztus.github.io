@@ -12,12 +12,13 @@ const site = {
 
 const nav = [
   { href: '/', zh: '主页', en: 'Home' },
-  { href: '/sites/', zh: '网站', en: 'Sites' },
+  { href: '/posts/', zh: '文章', en: 'Posts' },
   { href: '/about/', zh: '关于', en: 'About' },
 ];
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, 'dist');
+const cssVersion = Date.now().toString(36);
 
 const escapeHtml = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -36,10 +37,10 @@ function parse(source) {
 }
 
 const icons = {
-  search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
-  moon: '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-  sun: '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-  lang: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
+  search: '<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  moon: '<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  sun: '<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  lang: '<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
 };
 
 // Both language versions are rendered; CSS shows the active one.
@@ -130,7 +131,7 @@ function layout({ title, content, description = site.description, current = '' }
   d.dataset.lang = lang;
 })();
 </script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${cssVersion}">
 </head>
 <body>
 <header class="site-header">
@@ -225,7 +226,7 @@ async function build() {
       `posts/${post.slug}`,
       layout({
         title: { zh: title, en: title },
-        current: '/sites/',
+        current: '/posts/',
         content: `<article>
 <h1>${escapeHtml(title)}</h1>
 <time class="meta" datetime="${escapeHtml(post.meta.date)}">${escapeHtml(post.meta.date)}</time>
@@ -250,7 +251,7 @@ async function build() {
     'posts',
     layout({
       title: { zh: '文章', en: 'Posts' },
-      current: '/sites/',
+      current: '/posts/',
       content: `<article>\n<h1>${bi('文章', 'Posts')}</h1>\n<ul class="post-list">\n${list}\n</ul>\n</article>`,
     }),
   );
