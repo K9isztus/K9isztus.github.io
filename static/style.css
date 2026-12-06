@@ -5,25 +5,25 @@
   --link: #0060df;
   --border: #eee;
   --code-bg: #f5f5f5;
+  --hover: #f2f2f2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fg: #ddd;
-    --muted: #888;
-    --bg: #161616;
-    --link: #6ea8fe;
-    --border: #2a2a2a;
-    --code-bg: #222;
-  }
+[data-theme="dark"] {
+  --fg: #ddd;
+  --muted: #888;
+  --bg: #161616;
+  --link: #6ea8fe;
+  --border: #2a2a2a;
+  --code-bg: #222;
+  --hover: #242424;
 }
 
 * { box-sizing: border-box; }
 
 body {
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 1.25rem 1.25rem 2rem;
   font: 17px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
   color: var(--fg);
   background: var(--bg);
@@ -32,15 +32,55 @@ body {
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* language switching: both versions are in the HTML, one is shown */
+html[data-lang="zh"] .en,
+html[data-lang="en"] .zh { display: none; }
+
+/* header */
 .site-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 3rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
-.site-title { color: var(--fg); font-weight: 600; font-size: 1.2rem; }
-.site-header nav a { margin-left: 1.25rem; color: var(--muted); }
+.nav { display: flex; gap: 0.25rem; }
+.nav a {
+  color: var(--muted);
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.nav a:hover { color: var(--fg); background: var(--hover); text-decoration: none; }
+.nav a.active { color: var(--fg); }
 
+.tools { display: flex; align-items: center; gap: 0.25rem; }
+.tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 2rem;
+  min-width: 2rem;
+  justify-content: center;
+  padding: 0 0.4rem;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.tools button:hover { color: var(--fg); background: var(--hover); }
+.tools svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* show moon in light mode, sun in dark mode */
+.i-sun { display: none; }
+[data-theme="dark"] .i-sun { display: block; }
+[data-theme="dark"] .i-moon { display: none; }
+
+/* content */
 .post-list { list-style: none; padding: 0; }
 .post-list li { display: flex; gap: 1.5rem; padding: 0.4rem 0; }
 .post-list time { color: var(--muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
@@ -48,6 +88,7 @@ a:hover { text-decoration: underline; }
 h1 { font-size: 1.7rem; line-height: 1.3; margin: 0 0 0.25rem; }
 .meta { color: var(--muted); font-size: 0.9rem; }
 .content { margin-top: 2rem; }
+.home .content { margin-top: 0; }
 .content img { max-width: 100%; }
 .content blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--border); color: var(--muted); }
 
@@ -56,3 +97,38 @@ pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; border-radius
 pre code { padding: 0; background: none; }
 
 .site-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+/* search overlay */
+.search {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 15vh;
+  z-index: 10;
+}
+.search[hidden] { display: none; }
+.search-panel {
+  width: min(560px, 92vw);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.search-panel input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--code-bg);
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+}
+.search-results { max-height: 50vh; overflow-y: auto; margin-top: 0.5rem; color: var(--muted); }
+.search-results a { display: block; padding: 0.5rem 0.75rem; border-radius: 6px; color: var(--fg); }
+.search-results a:hover { background: var(--hover); text-decoration: none; }
+.search-results span { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
