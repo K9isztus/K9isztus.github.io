@@ -19,6 +19,14 @@ const nav = [
 // Images/GIFs: lazy-load, and use the alt text as a visible caption.
 marked.use({
   renderer: {
+    // External links open in a new tab; internal (/..., #..., relative) stay in the page.
+    link({ href, title, tokens }) {
+      const text = this.parser.parseInline(tokens);
+      const t = title ? ` title="${escapeHtml(title)}"` : '';
+      const external = /^(https?:)?\/\//i.test(href);
+      const attrs = external ? ' target="_blank" rel="noopener noreferrer" class="external"' : '';
+      return `<a href="${escapeHtml(href)}"${t}${attrs}>${text}</a>`;
+    },
     image({ href, title, text }) {
       const t = title ? ` title="${escapeHtml(title)}"` : '';
       const img = `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"${t} loading="lazy" decoding="async">`;
